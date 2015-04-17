@@ -1,3 +1,5 @@
+How to open a project in Android Studio
+
 There are two ways to open a project:
 
 ### From the Studio project dialog
