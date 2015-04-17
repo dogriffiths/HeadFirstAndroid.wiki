@@ -7,8 +7,6 @@ Tips](Hints-and-Tips.html#Hints-and-Tips)  
 
 </div>
 
-------------------------------------------------------------------------
-
 #### 1.1.2 How to whatever {.subsection}
 
 Yeah–whatever

@@ -6,8 +6,6 @@ Next: [How to whatever](How-to-whatever.html#How-to-whatever), Up:
 
 </div>
 
-------------------------------------------------------------------------
-
 #### 1.1.1 How to yadda yadda {.subsection}
 
 Yadda yadda

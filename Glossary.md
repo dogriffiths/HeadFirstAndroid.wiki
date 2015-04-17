@@ -7,8 +7,6 @@ Wiki](Head-First-Android-Wiki.html#Head-First-Android-Wiki)  
 
 </div>
 
-------------------------------------------------------------------------
-
 ### 1.2 Glossary {.section}
 
 -   This means

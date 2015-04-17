@@ -5,21 +5,7 @@ Previous: [Top](index.html#Top), Up: [Top](index.html#Top)  
 
 </div>
 
-------------------------------------------------------------------------
-
 1 Head First Android Wiki {.chapter}
 -------------------------
 
 Welcome to the wiki
-
-  ------------------------ ------------------------ ------------------------
-  • [Hints and                                      
-  Tips](Hints-and-Tips.htm                          
-  l#Hints-and-Tips):                                
-
-  •                                                 
-  [Glossary](Glossary.html                          
-  #Glossary):                                       
-  ------------------------ ------------------------ ------------------------
-
-
