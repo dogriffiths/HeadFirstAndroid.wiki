@@ -6,8 +6,8 @@ This is the screen that appears the first time that you open Android Studio. You
 
 ![Project wizard](images/projectWizard.png)
 
-- From the project dialog choose the *second* option: **Open and existing Studio Project**
-- In the file dialog that appears, navigate into the project directory of the project (the one that *contains* the +app+ folder)
+- From the project dialog choose the *second* option: **Open an existing Android Studio Project**
+- In the file dialog that appears, navigate into the project directory of the project (the one that *contains* the `app` folder)
 - Chose *Open project*
 
 ### From the file menu
@@ -15,5 +15,5 @@ This is the screen that appears the first time that you open Android Studio. You
 You this method if you already have a project open.
 
 - Choose +File/Open+ from the menu
-- In the file dialog that appears, navigate into the project directory of the project (the one that *contains* the +app+ folder)
+- In the file dialog that appears, navigate into the project directory of the project (the one that *contains* the `app` folder)
 - Chose *Open project*
