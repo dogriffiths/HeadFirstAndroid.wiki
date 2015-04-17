@@ -48,7 +48,7 @@ Android Virtual Devices are *sloooooowwww* and that's because they're *emulated*
 
 However... if your development machine runs an *Intel* processor that supports *Virtualization Technology* then you can install *HAXM*.
 
-*HAXM* allows the Android Emulator to run code from *x86*-style virtual devices at native speeds. That means, when your AVD needs to execute a series of x86 machine instructions on its virtual CPU, the emulator can simply pass them to your development machines real processor to run them at full speed.
+*[[HAXM|https://software.intel.com/en-us/blogs/2012/03/12/how-to-start-intel-hardware-assisted-virtualization-hypervisor-on-linux-to-speed-up-intel-android-x86-emulator]]* allows the Android Emulator to run code from *x86*-style virtual devices at native speeds. That means, when your AVD needs to execute a series of x86 machine instructions on its virtual CPU, the emulator can simply pass them to your development machines real processor to run them at full speed.
 
 ### WTF
 
