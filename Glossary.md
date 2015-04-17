@@ -4,14 +4,9 @@ If you want to be a duck, you need to learn how to quack.
 
 Here are some useful phrases to help you converse in Android.
 
-### Dalvik
+### aapt
 
-Dalvik is used to mean one of two things:
-
-- A bytecode format, analogous to (but different from) the Java `.class` bytecode format
-- A runtime environment, kind of like the *Java Virtual Machine*
-
-The Dalvik runtime environment was replaced in API 21 with the *Android Runtime*, but the bytecode format is still used in executable files.
+The *Android Asset Packaging Tool* (`aapt`) is kind of like Java's `jar` tool, except instead of compress `.class` files into a zip-like `.jar` file, the `aapt` tool compresses *Dalvik Executable* (`.dex`) files into a zip-like file called an *Android Package* or `.apk` file. The `.apk` file is that standard way to distribute Android apps, and as well as a compiled `classes.dex` file, it will also include all the resource and manifest files that need to be included with your app.
 
 ### Android Debug Bridge (adb)
 
@@ -33,10 +28,28 @@ An *Android Virtual Device* is an emulated version of an Android device. AVDs ru
 
 Emulation is a lot slower than simulation and that's why AVDs can be sluggish. You can speed up your device by using Intel's *HAXM* Hypervisor.
 
+### Dalvik
+
+Dalvik is used to mean one of two things:
+
+- A bytecode format, analogous to (but different from) the Java `.class` bytecode format
+- A runtime environment, kind of like the *Java Virtual Machine*
+
+The Dalvik runtime environment was replaced in API 21 with the *Android Runtime*, but the bytecode format is still used in executable files.
+
 ### dx
 
 The `dx` command is used to convert compiled Java `.class` and `.jar` files into files in *Dalvik Executable* (`.dex`) format. The `.dex` format is the standard byte-code format used by Android apps. The `dx` command will typically be used to compress all of the Java-compiled code in your app into a single file called `classes.dex`, which will be then be compressed by the `aapt` command.
 
-### aapt
+### HAXM
 
-The *Android Asset Packaging Tool* (`aapt`) is kind of like Java's `jar` tool, except instead of compress `.class` files into a zip-like `.jar` file, the `aapt` tool compresses *Dalvik Executable* (`.dex`) files into a zip-like file called an *Android Package* or `.apk` file. The `.apk` file is that standard way to distribute Android apps, and as well as a compiled `classes.dex` file, it will also include all the resource and manifest files that need to be included with your app.
+Android Virtual Devices are *sloooooowwww* and that's because they're *emulated*. Every little machine code instruction they want to execute for will need to be interpreted. And that takes a long time.
+
+However... if your development machine runs an *Intel* processor that supports *Virtualization Technology* then you can install *HAXM*.
+
+*HAXM* allows the Android Emulator to run code from *x86*-style virtual devices at native speeds. That means, when your AVD needs to execute a series of x86 machine instructions on its virtual CPU, the emulator can simply pass them to your development machines real processor to run them at full speed.
+
+### WTF
+
+This means *Welcome to Fiskidagurinn*, which refers to the [[https://en.wikipedia.org/wiki/Fiskidagurinn_mikli|Great Fish Day]] festival held annually in Dalvik, Iceland. Android Developers can often be heard to say *My AVD just took 8 minutes to boot up. WTF???* as a tribute to the small town that gave its name to the standard Android executable bytecode format.
+
