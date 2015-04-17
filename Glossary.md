@@ -30,10 +30,11 @@ Emulation is a lot slower than simulation and that's why AVDs can be sluggish. Y
 
 ### Dalvik
 
-Dalvik is used to mean one of two things:
+Dalvik is used to mean one of three things:
 
 - A bytecode format, analogous to (but different from) the Java `.class` bytecode format
 - A runtime environment, kind of like the *Java Virtual Machine*
+- A small town in the North of Iceland
 
 The Dalvik runtime environment was replaced in API 21 with the *Android Runtime*, but the bytecode format is still used in executable files.
 
