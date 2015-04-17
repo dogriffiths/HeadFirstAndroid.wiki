@@ -6,7 +6,7 @@ Here are some useful phrases to help you converse in Android.
 
 ### aapt
 
-The *Android Asset Packaging Tool* (`aapt`) is kind of like Java's `jar` tool, except instead of compress `.class` files into a zip-like `.jar` file, the `aapt` tool compresses *Dalvik Executable* (`.dex`) files into a zip-like file called an *Android Package* or `.apk` file. The `.apk` file is that standard way to distribute Android apps, and as well as a compiled `classes.dex` file, it will also include all the resource and manifest files that need to be included with your app.
+The *Android Asset Packaging Tool* (`aapt`) is kind of like Java's `jar` tool, except instead of compressing `.class` files into a zip-like `.jar` file, the `aapt` tool compresses *Dalvik Executable* (`.dex`) files into a zip-like file called an *Android Package* or `.apk` file. The `.apk` file is the standard way to distribute Android apps, and as well as a compiled `classes.dex` file, it will also include all the resource and manifest files that are needed for your app.
 
 ### Android Debug Bridge (adb)
 
