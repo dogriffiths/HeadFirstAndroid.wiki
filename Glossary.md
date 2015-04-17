@@ -52,5 +52,5 @@ However... if your development machine runs an *Intel* processor that supports *
 
 ### WTF
 
-This means *Welcome to Fiskidagurinn*, which refers to the [[https://en.wikipedia.org/wiki/Fiskidagurinn_mikli|Great Fish Day]] festival held annually in Dalvik, Iceland. Android Developers can often be heard to say *My AVD just took 8 minutes to boot up. WTF???* as a tribute to the small town that gave its name to the standard Android executable bytecode format.
+This means *Welcome to Fiskidagurinn*, which refers to the [[Great Fish Day|https://en.wikipedia.org/wiki/Fiskidagurinn_mikli]] festival held annually in Dalvik, Iceland. Android Developers can often be heard to say *My AVD just took 8 minutes to boot up. WTF???* as a tribute to the small town that gave its name to the standard Android executable bytecode format.
 
