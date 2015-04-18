@@ -1,17 +1,31 @@
 The /Android Debug Bridge/ creates a communication channel between your development machine, and an Android device.
 
 #+BEGIN_COMMENT
-#+begin_src ditaa :file images/blue.png :results none :cmdline -r
-+---------+
-| cBLU    |
-|         |
-|    +----+
-|    |cPNK|
-|    |    |
-+----+----+
-#+end_src
+#+begin_src ditaa :file images/adbUse.png :cmdline -r
+            ANDROID DEVICE                                    DEVELOPMENT MACHINE
+                                                                    +------------------+
+              +-------+      Comm channel          +--------+       |     Integrated   |
+              |  adbd |<=------------------------->|  adbd  |<----->|c329 Development  |
+              |  c293 |                            |  c293  |       |     Environment  |
+              +-------+                            +--------+       +------------------+
+                  ^                                      The IDE communicates  
+                  |                                      with the Android      
+        +---------+----------+                           device using the      
+        |         |          |                           adbd server process   
+        v         v          v                       
+    +------+  +-------+  +-------+                       
+    |  App |  |  App  |  |  App  |                       
+    |  c923|  |  c923 |  |  c923 |
+    +------+  +-------+  +-------+
+    The matching adbd process on the Android 
+    device can communicate with each 
+    app, to debug them and to collect
+    their log output
+#+END_SRC
 #+END_COMMENT
 
-[[images/blue.png]]
+[[images/adbUse.png]]
 
 That was a diagram.
+
+
