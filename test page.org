@@ -1,5 +1,5 @@
 Hello there
-* Section 1
+** Section 1
 There is a [[Glossary]] link
-* Section 2
+** Section 2
 World
