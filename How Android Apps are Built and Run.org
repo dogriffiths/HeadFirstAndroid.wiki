@@ -10,10 +10,10 @@ The compilation process for Android apps is /very/ different from other Java app
 
 #+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/javaCompile.png :cmdline -r
- +-------+      /---------\      +-------+
- | .java |      | javac   |      | .class|
- | source+----->| compiler+----->| files |
- | {d}   |      | c934    |      | c394  |
+ +-+-----+-+-+  /---------\      +-------+
+ | |java | | |  | javac   |      | .class|
+ | |ource+-+-+->| compiler+----->| files |
+ | +-----+-+-+  | c934    |      | c394  |
  +-------+      \---------/      +-------+
 #+END_SRC
 #+END_COMMENT
@@ -22,7 +22,7 @@ The compilation process for Android apps is /very/ different from other Java app
 
 This converts Java code like this:
 
-#+BEGIN_SRC java code 
+#+BEGIN_SRC java code
 public MainActivity() {
   super();
   currentPosition = 0;
@@ -31,7 +31,7 @@ public MainActivity() {
 
 into Java byte-codes representing Java assembly that looks something like this:
 
-#+BEGIN_SRC text code 
+#+BEGIN_SRC text code
 public com.hfad.bitsandpizzas.MainActivity();
   Code:
    0:	aload_0
@@ -70,7 +70,7 @@ The =dx= command stitches all of the =.class= and =.jar= files together into a /
 
 The Dalvik assembly of our original Java code will look something like this:
 
-#+BEGIN_SRC text code 
+#+BEGIN_SRC text code
  0x0000: iput-object v1, v0, Lcom/hfad/bitsandpizzas/MainActivity; com.hfad.bitsandpizzas.MainActivity$2.this$0 // field@4869
  0x0002: invoke-direct {v0}, void java.lang.Object.<init>() // method@13682
  0x0005: return-void
@@ -108,7 +108,6 @@ The =.apk= file uses the standard =jarsigner= tool that comes as part of Oracle'
 
 If you sign the =.apk= file, you will then also need to run it through a tool called =zipalign=, which will make sure that the compressed parts of the file are lined up on byte-boundaries. Android wants them byte aligned so it can read them easily without needing to uncompress the file.
 
-#+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/signApk.png :cmdline -E
  +-----+  /----------\  /---------\  +----------+
  | .apk|  | jarsigner|  | zipalign|  | Signed   |
@@ -116,7 +115,6 @@ If you sign the =.apk= file, you will then also need to run it through a tool ca
  | c921|  | c129     |  | c291    |  | file c921|
  +-----+  \----------/  \---------/  +----------+
 #+END_SRC
-#+END_COMMENT
 
 [[images/signApk.png]]
 
@@ -133,6 +131,20 @@ The =adbd= process will open a network socket, and listen for commands on port 5
 
 The =adb= command is used to transfer the =.apk= file into the file system on the Android device. The location is defined by the package-name of the app. So, for example, if the package is =com.hfad.bitsandpizzas=, then the =.apk= file will be placed in =/data/app/com.hfad.bitsandpizzas=.
 
+#+BEGIN_COMMENT
+#+BEGIN_SRC ditaa :file images/storeApk.png :cmdline -E
+     +-----+        +--------+
+     | .apk|        | Storage|
+     | file+------->| {s}    |
+     | c921|        |        |
+     +-----+        +--------+
+
+         /data/app/com.hfad.bitsandpizzas
+#+END_SRC
+#+END_COMMENT
+
+[[images/storeApk.png]]
+
 ** This is how they run
 
 The way that Android apps are run has changed fairly recently. Since API level 21, the older Dalvik virtual machine has been replace with a new /Android Runtime/. Let's look at what happens, step-by-step, when an app is run.
@@ -143,21 +155,47 @@ A process called *Zygote* is used to launch the app. Zygote is an incomplete ver
 
 Zygote creates a copy of itself using the =fork= system call. Android is a /Linux/ system, and the =fork= call can duplicate a process like Zygote *very* quickly. This is the reason Zygote process is used: it's a lot faster to duplicate an half-started process like Zygote, than it is to load a new process from the main system files. Zygote means your app launches faster.
 
+#+BEGIN_COMMENT
+#+BEGIN_SRC ditaa :file images/forkProcess.png :cmdline -E
+     +--------+             +--------+
+     | Zygote |   fork()    | App    |
+     | process+-=---------->| process|
+     |        |             |        |
+     +--------+             +--------+
+#+END_SRC
+#+END_COMMENT
+
+[[images/forkProcess.png]]
+
 *** Android converts the .dex code to native OAT format
 
 The new app process now needs to load the code that's specific to your app. Remember, your app code is stored in the =classes.dex= file inside your =.apk= package. So the =classes.dex= file is extracted from the =.apk= and placed into a separate directory. But rather than simply place a /copy/ of the =classes.dex= file, Android will /convert/ the Dalvik byte-codes in =classes.dex= into *native machine code*.
 
 That's write. All of that code that starts life as Java code is now converted into a piece of native compiled code. Technically, the =classes.dex= will be converted into an /ELF shared object/. Android calls this library format *OAT* and the tool that converts the =classes.dex= file is called =dex2oat=.
 
+#+BEGIN_COMMENT
+#+BEGIN_SRC ditaa :file images/runDex2Oat.png :cmdline -E
+   +-------------+         +-------------+
+   | classes.dex | dex2oat | OAT version |
+   |             +-------->|     of c926 |
+   | c934        |         | classes.dex |
+   +-------------+         +-------------+
+#+END_SRC
+#+END_COMMENT
+
+[[images/runDex2Oat.png]]
+
 The converted file is stored into a directory with a name like this:
 
-    /data/dalvik-cache/x86/data@app@com.hfad.bitsandpizzas@base.apk@classes.dex
+#+BEGIN_SRC text code 
+ /data/dalvik-cache/x86/data@app@com.hfad.bitsandpizzas@base.apk@classes.dex
+#+END_SRC
 
-The path will include the package-name of the app, to ensure that it won't overwrite any other app. 
+The path will include the package-name of the app, to ensure that it won't overwrite any other app.
 
 The converted code will be in machine code that's specific to the CPU of the Android device. For example, if the Android device is an x86, the OAT file will look like this:
 
-#+BEGIN_SRC text code 
+#+BEGIN_SRC text code
  0x001db888:         85842400E0FFFF    	test    eax, [esp + -8192]
  suspend point dex PC: 0x0000
  GC map objects:  v0 (r5), v1 (r6)
@@ -173,5 +211,21 @@ The converted code will be in machine code that's specific to the CPU of the And
 *** The app loads the native library
 
 This native library is then mapped directly into the memory of the app process. And from there, the app will start the initial activity and the app will appear on the screen.
+
+#+BEGIN_COMMENT
+#+BEGIN_SRC ditaa :file images/mapOat.png :cmdline -E
+ +---------+
+ | App     |
+ | process |
+ +---------+
+ | OAT c926|
+ +---------+
+ The native OAT library
+ is mapped into the 
+ process
+#+END_SRC
+#+END_COMMENT
+
+[[images/mapOat.png]]
 
 [[images/ch12_pizza_recycler_grid.png]]
