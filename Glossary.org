@@ -61,5 +61,5 @@ For more information, see [[How Android Apps are Built and Run]]
 
 ** WTF
 
-This means /Welcome to Fiskidagurinn/, which refers to the [[Great Fish Day|https://en.wikipedia.org/wiki/Fiskidagurinn_mikli]] festival held annually in Dalvik, Iceland. Android Developers can often be heard to say *My AVD just took 8 minutes to boot up. WTF???* as a tribute to the small town that gave its name to the standard Android executable bytecode format.
+This means /Welcome to Fiskidagurinn/, which refers to the [[Great Fish Day|https://en.wikipedia.org/wiki/Fiskidagurinn_mikli]] festival held annually in Dalvik, Iceland. Android Developers can often be heard saying *My AVD just took 8 minutes to boot up. WTF???* as a tribute to the small town that gave its name to the standard Android executable bytecode format.
 
