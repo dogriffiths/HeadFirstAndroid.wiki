@@ -159,11 +159,14 @@ Zygote creates a copy of itself using the =fork= system call. Android is a /Linu
 
 #+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/forkProcess.png :cmdline -E
-     +--------+             +--------+
-     | Zygote |   fork()    | App    |
-     | process+-=---------->| process|
-     |        |             |        |
-     +--------+             +--------+
+ +--------+             +--------+
+ | Zygote |   fork()    | App    |
+ | process+-=---------->| process|
+ |        |             |        |
+ +--------+             +--------+
+ The Zygote process     The new app process
+ is a mostly-started    will be a complete 
+ Android app            copy of the Zygote process
 #+END_SRC
 #+END_COMMENT
 
