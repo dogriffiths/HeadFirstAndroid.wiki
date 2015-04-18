@@ -2,46 +2,4 @@ Nothing beats doing your own research, and there's no better way to get a really
 
 Here are some of the tools we used when we were writing the book. We found them invaluable. Hopefully you'll find them pretty useful too.
 
-
-** lsof
-
-If you're running Mac or Linux, you will already have this command installed. =lsof= tells you what a process is currently talking to. It will list the process' network connections and which files it's reading. That's really useful if, say, you want to see exactly what the =adb= server process is doing.
-
-But the cool thing is that the Android designers helpfully included a copy of =lsof= inside every Android device.
-
-Let's begin by running =lsof= on a development machine. Let's take a look at a machine that has an /AVD/ running:
-
-#+BEGIN_SRC shell interactive 
-$ adb devices
-List of devices attached
-emulator-5554	device
-$
-#+END_SRC
-
-The =adb= command finds out which devices are connected by running a background copy of itself called the /adb daemon/. You can find the daemon using the =ps= command:
-
-#+BEGIN_SRC shell interactive 
-$ ps -ef | grep adb
-  501 42769     1   0  7:16pm ??         0:00.31 adb -P 5037 fork-server server
-  501 42869 42797   0  7:19pm ttys000    0:00.00 grep adb
-$
-#+END_SRC
-
-Here we can see the daemon running as process number 42769, and it was started with =adb -P 5037 fork-server server=. We'll see in a moment that the =-P 5037= option tells the server to listen on port 5037.
-
-Now we can use the =lsof= command to look in a little more detail at what the =adb= server is doing:
-
-#+BEGIN_SRC shell interactive 
-$ lsof -p 42769
-COMMAND   PID   USER   FD     TYPE             DEVICE  SIZE/OFF     NODE NAME
-adb     42769 davidg  cwd      DIR                1,4       442  3815029 /Applications/Android Studio.app/Contents/bin
-adb     42769 davidg  txt      REG                1,4   1324340  3828228 /Users/davidg/Library/Android/sdk/platform-tools/adb
-adb     42769 davidg  txt      REG                1,4    622896 14974080 /usr/lib/dyld
-...
-adb     42769 davidg    9u    IPv4 0x27ac4f6f27541281       0t0      TCP localhost:5037->localhost:51686 (ESTABLISHED)
-adb     42769 davidg   10u    IPv4 0x27ac4f6f2749b9b1       0t0      TCP localhost:5037->localhost:51691 (ESTABLISHED)
-...
-$
-#+END_SRC
-
-The =lsof= command shows a lot more output than you can see here.
+- [[Using the lsof command]]

@@ -5,7 +5,7 @@ The /Android Debug Bridge/ creates a communication channel between your developm
             ANDROID DEVICE                                    DEVELOPMENT MACHINE
                                                                     +------------------+
               +-------+      Comm channel          +--------+       |     Integrated   |
-              |  adb  |<=------------------------->|  adb   |<----->|c329 Development  |
+              |  adbd |<=------------------------->|  adb   |<----->|c329 Development  |
               |  c293 |                            |  c293  |       |     Environment  |
               +-------+                            +--------+       +------------------+
                   ^                                      The IDE communicates  
@@ -17,7 +17,7 @@ The /Android Debug Bridge/ creates a communication channel between your developm
     |  App |  |  App  |  |  App  |                       
     |  c923|  |  c923 |  |  c923 |
     +------+  +-------+  +-------+
-    The matching adb process on the Android 
+    The matching adbd process on the Android 
     device can communicate with each 
     app, to debug them and to collect
     their log output
