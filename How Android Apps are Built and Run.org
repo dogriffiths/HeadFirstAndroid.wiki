@@ -123,11 +123,11 @@ If you sign the =.apk= file, you will then also need to run it through a tool ca
 ** This is how they're deployed
 *** The adb server starts if it's not already running
 
-The app will be deployed to an Android device using the /Android Debug Bridge/. This involves running an =adbd= server process on your development client and a similar =adbd= inside the Android device. If the =adbd= process is not running on your machine, the =adb= command will start it.
+The app will be deployed to an Android device using the /Android Debug Bridge/. This involves running an =adb= server process on your development client and a similar =adb= inside the Android device. If the =adb= process is not running on your machine, the =adb= command will start it.
 
 [[images/adbUse.png]]
 
-The =adbd= process will open a network socket, and listen for commands on port 5037. Every =adb= command you enter will send its instructions to this port.
+The =adb= process will open a network socket, and listen for commands on port 5037. Every =adb= command you enter will send its instructions to this port.
 
 *** The .apk file is transferred to the device
 

@@ -1,23 +1,23 @@
-The /Android Debug Bridge/ creates a communication channel between your development machine and an Android device. The =adbd= process on your development machine communicates with a matching =adbd= process running on your Android device.
+The /Android Debug Bridge/ creates a communication channel between your development machine and an Android device. The =adb= process on your development machine communicates with a matching =adb= process running on your Android device.
 
 #+BEGIN_COMMENT
 #+begin_src ditaa :file images/adbUse.png :cmdline -r
             ANDROID DEVICE                                    DEVELOPMENT MACHINE
                                                                     +------------------+
               +-------+      Comm channel          +--------+       |     Integrated   |
-              |  adbd |<=------------------------->|  adbd  |<----->|c329 Development  |
+              |  adb  |<=------------------------->|  adb   |<----->|c329 Development  |
               |  c293 |                            |  c293  |       |     Environment  |
               +-------+                            +--------+       +------------------+
                   ^                                      The IDE communicates  
                   |                                      with the Android      
         +---------+----------+                           device using the      
-        |         |          |                           adbd server process   
+        |         |          |                           adb server process   
         v         v          v                       
     +------+  +-------+  +-------+                       
     |  App |  |  App  |  |  App  |                       
     |  c923|  |  c923 |  |  c923 |
     +------+  +-------+  +-------+
-    The matching adbd process on the Android 
+    The matching adb process on the Android 
     device can communicate with each 
     app, to debug them and to collect
     their log output
@@ -34,11 +34,11 @@ Sometimes it can be useful to learn how to run =adb= commands yourself on the co
 
 In order to run the =adb= command, you will need to make sure the right directory is included in your =PATH= variable. The =adb= command is in the =platform-tools= directory beneath the Android SDK directory. If you're using a Mac, this will be =~/Library/Android/sdk/platform-tools=
 
-** adb vs. adbd
+** adb command vs server
 
-The =adb= /command/ communicates with the /ADB daemon/ process called =adbd=. When you use the =adb= command, it will try to communicate with the =adbd= server process. If it doesn't exist, =adb= will start it for you.
+The =adb= /command/ communicates with the /ADB daemon/ process. The =adb= server is actually just a running instance of the =adb= command, but running in server mode. Only one copy of the server process runs at a time. When you use the =adb= command, it will try to communicate with the =adb= server process. If it doesn't exist, =adb= will start it for you.
 
-For example, the =adb devices= command will tell you which Android devices are connected to your machine. If the =adbd= server is not running, the command will automatically start it for you.
+For example, the =adb devices= command will tell you which Android devices are connected to your machine. If the =adb= server is not running, the command will automatically start it for you.
 
 #+BEGIN_SRC shell code 
 $ adb devices
@@ -52,7 +52,7 @@ $
 
 ** adb kill-server
 
-Sometimes the =adbd= server can go slightly nuts, and you can set it right again by killing it before issuing your next command:
+Sometimes the =adb= server can go slightly nuts, and you can set it right again by killing it before issuing your next command:
 
 #+BEGIN_SRC shell code 
 $ adb kill-server
