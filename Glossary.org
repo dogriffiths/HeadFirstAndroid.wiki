@@ -6,7 +6,7 @@ Here are some useful phrases to help you converse in Android.
 
 ** aapt
 
-The /Android Asset Packaging Tool/ (=aapt=) is kind of like Java's =jar= tool, except instead of compressing =.class= files into a zip-like =.jar= file, the =aapt= tool compresses /Dalvik Executable/ (=.dex=) files into a zip-like file called an /Android Package/ or =.apk= file. The =.apk= file is the standard way to distribute Android apps, and as well as a compiled =classes.dex= file, it will also include all the resource and manifest files that are needed for your app.
+The /Android Asset Packaging Tool/ (=aapt=) is used to create /Android Packages/ (=apk=s). It's kind of like Java's =jar= tool, except instead of compressing =.class= files into a zip-like =.jar= file, the =aapt= tool compresses /Dalvik Executable/ (=.dex=) files into a zip-like =.apk= files. The =.apk= file is the standard way to distribute Android apps, and as well as a compiled =classes.dex= file, it will also include all the resource and manifest files that are needed for your app.
 
 ** Android Debug Bridge (adb)
 
@@ -44,11 +44,11 @@ The =dx= command is used to convert compiled Java `.class= and =.jar= files into
 
 ** HAXM
 
-Android Virtual Devices are /sloooooowwww/ and that's because they're /emulated/. Every little machine code instruction they want to execute for will need to be interpreted. And that takes a long time.
+Android Virtual Devices are /sloooooowwww/. Every little machine code instruction they want to execute for will need to be interpreted. And that takes a long time.
 
-However... if your development machine runs an /Intel/ processor that supports /Virtualization Technology/ then you can install /HAXM/.
+However... if your development machine runs an /Intel/ processor that supports /Virtualization Technology/, then you can install /HAXM/.
 
-*[[HAXM|https://software.intel.com/en-us/blogs/2012/03/12/how-to-start-intel-hardware-assisted-virtualization-hypervisor-on-linux-to-speed-up-intel-android-x86-emulator]]/ allows the Android Emulator to run code from /x86*-style virtual devices at native speeds. That means, when your AVD needs to execute a series of x86 machine instructions on its virtual CPU, the emulator can simply pass them to your development machines real processor to run them at full speed.
+*[[HAXM|https://software.intel.com/en-us/blogs/2012/03/12/how-to-start-intel-hardware-assisted-virtualization-hypervisor-on-linux-to-speed-up-intel-android-x86-emulator]]/ allows the Android Emulator to run code from /x86*-style virtual devices at native speeds. That means, when your AVD needs to execute a series of x86 machine instructions on its virtual CPU, the emulator can just pass them to your development machines real processor to run them at full speed.
 
 ** WTF
 
