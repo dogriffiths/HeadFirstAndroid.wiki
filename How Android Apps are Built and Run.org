@@ -174,4 +174,4 @@ The converted code will be in machine code that's specific to the CPU of the And
 
 This native library is then mapped directly into the memory of the app process. And from there, the app will start the initial activity and the app will appear on the screen.
 
-[[images/ch12_pizza_recycler_grid]]
+[[images/ch12_pizza_recycler_grid.png]]
