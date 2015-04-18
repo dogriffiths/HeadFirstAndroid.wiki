@@ -9,7 +9,7 @@ This is where we'll put all of the bits and pieces of information that don't rea
 
 ** How-tos and hints
 
-- [[Useful hacking tools]]
 - [[How to open a project in Android Studio]]
 - [[Some useful adb commands]]
+- [[Useful hacking tools]]
 - [[What to do if Android Studio cannot see your device]]
