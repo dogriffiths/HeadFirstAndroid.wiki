@@ -108,6 +108,7 @@ The =.apk= file uses the standard =jarsigner= tool that comes as part of Oracle'
 
 If you sign the =.apk= file, you will then also need to run it through a tool called =zipalign=, which will make sure that the compressed parts of the file are lined up on byte-boundaries. Android wants them byte aligned so it can read them easily without needing to uncompress the file.
 
+#+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/signApk.png :cmdline -E
  +-----+  /----------\  /---------\  +----------+
  | .apk|  | jarsigner|  | zipalign|  | Signed   |
@@ -115,6 +116,7 @@ If you sign the =.apk= file, you will then also need to run it through a tool ca
  | c921|  | c129     |  | c291    |  | file c921|
  +-----+  \----------/  \---------/  +----------+
 #+END_SRC
+#+END_COMMENT
 
 [[images/signApk.png]]
 
