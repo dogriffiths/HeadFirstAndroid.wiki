@@ -5,6 +5,7 @@ This is where we'll put all of the bits and pieces of information that don't rea
 ** Reference info
 
 - [[Glossary]]
+- [[How Android Apps are Built and Run]]
 
 ** How-tos and hints
 
