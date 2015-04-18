@@ -24,13 +24,13 @@ And /Android Debug Bridge/ makes it possible to:
 
 ** Android Virtual Device (AVD)
 
-An /Android Virtual Device/ is an emulated version of an Android device. AVDs run using an emulator called /QEMU/, and they are /emulated/ rather than /simulated/. This means that they can run code that is compiled for the CPU of a real device, like an ARM or Intel processor.
+An /Android Virtual Device/ is an emulated version of an Android device. AVDs run using an application called /QEMU/, and they are /emulated/ rather than /simulated/. This means that they can run code that is compiled for the CPU of a real device, like an ARM or Intel processor.
 
 Emulation is a lot slower than simulation and that's why AVDs can be sluggish. You can speed up your device by using Intel's /HAXM/ Hypervisor.
 
 ** Dalvik
 
-Dalvik is used to mean one of three things:
+Dalvik is used to mean one of these three things:
 
 - A bytecode format, analogous to (but different from) the Java =.class= bytecode format
 - A runtime environment, kind of like the /Java Virtual Machine/
