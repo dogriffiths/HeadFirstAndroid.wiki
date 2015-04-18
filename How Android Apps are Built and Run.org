@@ -10,11 +10,11 @@ The compilation process for Android apps is /very/ different from other Java app
 
 #+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/javaCompile.png :cmdline -r
- +-+-----+-+-+  /---------\      +-------+
- | |java | | |  | javac   |      | .class|
- | |ource+-+-+->| compiler+----->| files |
- | +-----+-+-+  | c934    |      | c394  |
- +-------+      \---------/      +-------+
+   +-------+  /---------\  +-------+
+   | .java |  | javac   |  | .class|
+   | source+->| compiler+->| files |
+   | {d}   |  | c934    |  | c394  |
+   +-------+  \---------/  +-------+
 #+END_SRC
 #+END_COMMENT
 
