@@ -2,7 +2,7 @@ If you're running Mac or Linux, you will already have this command installed. =l
 
 But the cool thing is that the Android designers helpfully included a copy of =lsof= inside every Android device.
 
-*** Running lsof on your deve machine
+*** Running lsof on your dev machine
 
 Let's begin by running =lsof= on a development machine. Let's take a look at a machine that has an /AVD/ running:
 
@@ -107,10 +107,6 @@ $
 Here we can see that there's another =adb=-like process running inside the Android device. This one is called =adbd=, and in fact it's the other end of the communication channel from the =adb= server process on the development machine. See that =/dev/qemu_pipe= line? That'll be a virtual device in the /QEMU/ emulator that's communicating with the =adb= process on the development machine.
 
 In this way, you can use =lsof= to track down the private communication channels between processes, and unveiling exactly how things talk to each other.
-
-android studio (42696) socket 51686 <--> 5037 adb
-adb <-- qemu pipe --> adbd
-adbd socket connections to apps
 
 #+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/foundByLsof.png
