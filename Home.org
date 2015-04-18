@@ -2,7 +2,12 @@ Welcome to the Head First Android Development wiki!
 
 This is where we'll put all of the bits and pieces of information that don't really fit elsewhere. The hints. The tips. The small nuggets of information that will help you better understand the Android platform and perform detailed tasks.
 
+** Reference info
+
 - [[Glossary]]
+
+** How-tos and hints
+
 - [[How to open a project in Android Studio]]
 - [[What to do if Android Studio cannot see your device]]
 
