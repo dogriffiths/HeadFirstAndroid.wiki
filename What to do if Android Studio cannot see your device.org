@@ -13,7 +13,3 @@ To fix this problem, open the command prompt or terminal and kill the server:
 This will kill the server process, and then by asking to list the devices it will restart it and confirm that it is working.
 
 Don't forget, to do this you will need the =adb= command on your =PATH=. You can find it in the SDK tools directory. On a Mac this will be in the =~/Library/Android/sdk/tools= directory.
-
-*This page is part of the support material for the book [[http://www.amazon.com/Head-First-Android-Development-Griffiths/dp/1449362184][Head First Android Development]]*
-
-[[http://www.amazon.com/Head-First-Android-Development-Griffiths/dp/1449362184][https://dogriffiths.github.io/HeadFirstAndroid/images/hfacover.jpg]]

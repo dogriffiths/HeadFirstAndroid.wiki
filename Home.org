@@ -13,6 +13,3 @@ This is where we'll put all of the bits and pieces of information that don't rea
 - [[What to do if Android Studio cannot see your device]]
 - [[Some useful adb commands]]
 
-*This page is part of the support material for the book [[http://www.amazon.com/Head-First-Android-Development-Griffiths/dp/1449362184][Head First Android Development]]*
-
-[[http://www.amazon.com/Head-First-Android-Development-Griffiths/dp/1449362184][https://dogriffiths.github.io/HeadFirstAndroid/images/hfacover.jpg]]
