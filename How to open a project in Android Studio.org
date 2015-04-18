@@ -14,7 +14,7 @@ This is the screen that appears the first time that you open Android Studio. You
 
 You this method if you already have a project open.
 
-- Choose +File/Open+ from the menu
+- Choose =File/Open= from the menu
 [[images/fileOpen.png]]
 - In the file dialog that appears, navigate into the project directory of the project (the one that /contains/ the =app= folder)
 [[images/fileOpenInProject.png]]
