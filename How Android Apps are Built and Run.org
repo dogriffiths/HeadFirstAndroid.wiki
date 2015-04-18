@@ -215,7 +215,7 @@ The converted code will be in machine code that's specific to the CPU of the And
 
 *** The app loads the native library
 
-This native library is then mapped directly into the memory of the app process. And from there, the app will start the initial activity and the app will appear on the screen.
+This native library is then mapped directly into the memory of the app process.
 
 #+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/mapOat.png :cmdline -E
@@ -232,6 +232,8 @@ This native library is then mapped directly into the memory of the app process. 
 #+END_COMMENT
 
 [[images/mapOat.png]]
+
+And from there, the app will start the initial activity and the app will appear on the screen.
 
 [[images/ch12_pizza_recycler_grid.png]]
 
