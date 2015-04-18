@@ -50,6 +50,10 @@ However... if your development machine runs an /Intel/ processor that supports /
 
 /[[HAXM|https://software.intel.com/en-us/blogs/2012/03/12/how-to-start-intel-hardware-assisted-virtualization-hypervisor-on-linux-to-speed-up-intel-android-x86-emulator]]/ allows the Android Emulator to run code from /x86/-style virtual devices at native speeds. That means, when your AVD needs to execute a series of x86 machine instructions on its virtual CPU, the emulator can simply pass them to your development machines real processor to run them at full speed.
 
+** OAT
+This is the native library format used with the /Android Runtime/. 
+
+When an app is installed on an Android device, the Dalvik byte-codes in the app are converted into an /ELF shared object/: that is, a native Linux library. Android includes not only the native machine code but also the original byte-codes. This format is called /OAT/ and the conversion from a =.dex= file to an /OAT/ file is performed by a tool called =dex2oat=.
 ** WTF
 
 This means /Welcome to Fiskidagurinn/, which refers to the [[Great Fish Day|https://en.wikipedia.org/wiki/Fiskidagurinn_mikli]] festival held annually in Dalvik, Iceland. Android Developers can often be heard to say *My AVD just took 8 minutes to boot up. WTF???* as a tribute to the small town that gave its name to the standard Android executable bytecode format.
