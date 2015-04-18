@@ -10,4 +10,4 @@ This is where we'll put all of the bits and pieces of information that don't rea
 
 - [[How to open a project in Android Studio]]
 - [[What to do if Android Studio cannot see your device]]
-
+- [[Some useful adb commands]]
