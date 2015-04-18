@@ -149,7 +149,7 @@ The =adb= command is used to transfer the =.apk= file into the file system on th
 
 ** This is how they run
 
-The way that Android apps are run has changed fairly recently. Since API level 21, the older Dalvik virtual machine has been replace with a new /Android Runtime/. Let's look at what happens, step-by-step, when an app is run.
+The way that Android apps are run has changed fairly recently. Since API level 21, the older Dalvik virtual machine has been replaced with a new /Android Runtime/. Let's look at what happens, step-by-step, when an app is run.
 
 *** A user asks for an app to be launched
 
