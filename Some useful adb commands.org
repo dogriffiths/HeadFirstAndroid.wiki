@@ -1,6 +1,6 @@
 The /Android Debug Bridge/ creates a communication channel between your development machine, and an Android device.
 
-#+begin_src ditaa :file images/blue.png :cmdline -r :results none
+#+begin_src ditaa :file images/blue.png :results none :cmdline -r
 +---------+
 | cBLU    |
 |         |
