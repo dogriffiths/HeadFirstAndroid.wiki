@@ -11,3 +11,7 @@ The /Android Debug Bridge/ creates a communication channel between your developm
 +----+----+
 #+end_src
 #+END_COMMENT
+
+[[images/blue.png]]
+
+That was a diagram.
