@@ -176,7 +176,7 @@ Zygote creates a copy of itself using the =fork= system call. Android is a /Linu
 
 The new app process now needs to load the code that's specific to your app. Remember, your app code is stored in the =classes.dex= file inside your =.apk= package. So the =classes.dex= file is extracted from the =.apk= and placed into a separate directory. But rather than simply place a /copy/ of the =classes.dex= file, Android will /convert/ the Dalvik byte-codes in =classes.dex= into *native machine code*.
 
-That's write. All of that code that starts life as Java code is now converted into a piece of native compiled code. Technically, the =classes.dex= will be converted into an /ELF shared object/. Android calls this library format *OAT* and the tool that converts the =classes.dex= file is called =dex2oat=.
+That's right. All of that code that starts life as Java code is now converted into a piece of native compiled code. Technically, the =classes.dex= will be converted into an /ELF shared object/. Android calls this library format *OAT* and the tool that converts the =classes.dex= file is called =dex2oat=.
 
 #+BEGIN_COMMENT
 #+BEGIN_SRC ditaa :file images/runDex2Oat.png :cmdline -E
